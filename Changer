@@ -1,0 +1,118 @@
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-------------------------------------------------
+-- FONTS
+-------------------------------------------------
+
+local Fonts = {
+	Enum.Font.Arial,
+	Enum.Font.ArialBold,
+	Enum.Font.Antique,
+	Enum.Font.Arcade,
+	Enum.Font.Bodoni,
+	Enum.Font.Cartoon,
+	Enum.Font.Code,
+	Enum.Font.Fantasy,
+	Enum.Font.FredokaOne,
+	Enum.Font.Garamond,
+	Enum.Font.Gotham,
+	Enum.Font.GothamBlack,
+	Enum.Font.GothamBold,
+	Enum.Font.GothamMedium,
+	Enum.Font.Highway,
+	Enum.Font.Legacy,
+	Enum.Font.Michroma,
+	Enum.Font.Roboto,
+	Enum.Font.RobotoCondensed,
+	Enum.Font.RobotoMono,
+	Enum.Font.SciFi,
+	Enum.Font.SourceSans,
+	Enum.Font.SourceSansBold,
+	Enum.Font.SourceSansItalic,
+	Enum.Font.SourceSansLight,
+	Enum.Font.SourceSansSemibold,
+	Enum.Font.Ubuntu,
+	Enum.Font.Unknown
+}
+
+-------------------------------------------------
+-- GUI
+-------------------------------------------------
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "FontChanger"
+gui.ResetOnSpawn = false
+gui.Parent = playerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0,180,0,300)
+frame.Position = UDim2.new(0,10,0,10)
+frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,30)
+title.BackgroundTransparency = 1
+title.Text = "Font Changer"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+title.TextColor3 = Color3.new(1,1,1)
+title.Parent = frame
+
+local scroll = Instance.new("ScrollingFrame")
+scroll.Position = UDim2.new(0,0,0,30)
+scroll.Size = UDim2.new(1,0,1,-30)
+scroll.CanvasSize = UDim2.new()
+scroll.ScrollBarThickness = 6
+scroll.BackgroundTransparency = 1
+scroll.Parent = frame
+
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0,3)
+layout.Parent = scroll
+
+-------------------------------------------------
+-- CHANGE FONT
+-------------------------------------------------
+
+local function ApplyFont(font)
+	for _,v in ipairs(playerGui:GetDescendants()) do
+		if v:IsA("TextLabel") or v:IsA("TextButton") or v:IsA("TextBox") then
+			v.Font = font
+		end
+	end
+end
+
+playerGui.DescendantAdded:Connect(function(v)
+	if v:IsA("TextLabel") or v:IsA("TextButton") or v:IsA("TextBox") then
+		wait()
+		v.Font = Fonts[1]
+	end
+end)
+
+-------------------------------------------------
+-- BUTTONS
+-------------------------------------------------
+
+for _,font in ipairs(Fonts) do
+	local button = Instance.new("TextButton")
+	button.Size = UDim2.new(1,-6,0,30)
+	button.BackgroundColor3 = Color3.fromRGB(55,55,55)
+	button.TextColor3 = Color3.new(1,1,1)
+	button.TextSize = 18
+	button.Font = font
+	button.Text = font.Name
+	button.Parent = scroll
+
+	button.MouseButton1Click:Connect(function()
+		ApplyFont(font)
+	end)
+end
+
+layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+	scroll.CanvasSize = UDim2.new(0,0,0,layout.AbsoluteContentSize.Y+5)
+end)
