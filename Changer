@@ -79,18 +79,22 @@ layout.Parent = scroll
 -- CHANGE FONT
 -------------------------------------------------
 
+local CurrentFont = Enum.Font.Gotham
+
 local function ApplyFont(font)
-	for _,v in ipairs(playerGui:GetDescendants()) do
+	CurrentFont = font
+	
+	for _,v in ipairs(game:GetDescendants()) do
 		if v:IsA("TextLabel") or v:IsA("TextButton") or v:IsA("TextBox") then
 			v.Font = font
 		end
 	end
 end
 
-playerGui.DescendantAdded:Connect(function(v)
+game.DescendantAdded:Connect(function(v)
 	if v:IsA("TextLabel") or v:IsA("TextButton") or v:IsA("TextBox") then
-		wait()
-		v.Font = Fonts[1]
+		task.wait()
+		v.Font = CurrentFont
 	end
 end)
 
